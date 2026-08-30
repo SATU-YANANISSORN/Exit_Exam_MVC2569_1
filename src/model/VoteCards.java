@@ -10,12 +10,14 @@ public class VoteCards {
     private String voter_id;
     private ArrayList<String> ranking;
     private Voters voter;
+    private String status;
 
     public VoteCards(String id , String voter_id , ArrayList<String> ranking, Voters voter){
         this.id = id;
         this.voter_id = voter_id;
         this.ranking = ranking;
         this.voter = voter;
+        this.status = "waitingforcheck";
     }
 
     public boolean isValid(){
@@ -23,6 +25,10 @@ public class VoteCards {
             return false;
         }
         return true;
+    }
+
+    public void setStatus(String newstatus){
+        this.status = newstatus;
     }
 
     private boolean isDuplicate(){

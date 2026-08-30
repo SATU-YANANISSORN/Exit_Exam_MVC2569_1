@@ -22,6 +22,7 @@ public class Election {
     private ElectionData electionData;
     private Map<VoteCards, Integer> inventory;
     private ArrayList<VoteCards> checking;
+    private ArrayList<VoteCards> approved;
 
 
    public Election(String id , String title , String status , ArrayList<Integer> ranking_points , int duplicate_pattern_threshold){
@@ -32,6 +33,7 @@ public class Election {
         this.duplicate_pattern_threshold = duplicate_pattern_threshold;
         this.inventory = new HashMap<>();
         this.checking = new ArrayList<>();
+        this.approved = new ArrayList<>();
    }
 
    public Election(){}
@@ -84,21 +86,32 @@ public class Election {
     public void createInventory(){
         for(int i = 0 ; i < electionData.getVoteCards().size(); i++){
             VoteCards card = electionData.getVoteCards().get(i);
+            int count = 1;
             if(!card.isValid()){
                 continue;
             }
             for (Map.Entry<VoteCards, Integer> entry : inventory.entrySet()) {
                 if (card.equals(entry.getKey())) {
                     entry.setValue(entry.getValue() + 1);
+                    count++;
                 }
-                else{
-                    inventory.put(card, 1);
-                }
+            }
+            inventory.put(card,count);
+        }
+    }
+
+    public void createchecking(){
+        for (Map.Entry<VoteCards, Integer> entry : inventory.entrySet()) {
+            if(entry.getValue() < this.duplicate_pattern_threshold){
+                entry.getKey().setStatus("approved");
+                approved.add(entry.getKey());
+            }
+            else if (entry.getValue() >= this.duplicate_pattern_threshold){
+                checking.add(entry.getKey());
             }
         }
     }
 
-    public 
 
     
     
